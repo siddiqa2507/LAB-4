@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grade Calculator</title>
+
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body style="margin:0; font-family: Arial; background-color:#eef2f7;">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function GradeCalculator() {
+
+            const [mark1, setMark1] = React.useState("");
+            const [mark2, setMark2] = React.useState("");
+            const [mark3, setMark3] = React.useState("");
+            const [average, setAverage] = React.useState("");
+            const [grade, setGrade] = React.useState("");
+
+            const calculateGrade = () => {
+                const avg = (Number(mark1) + Number(mark2) + Number(mark3)) / 3;
+                setAverage(avg.toFixed(2));
+
+                let resultGrade = "";
+
+                if (avg >= 90) {
+                    resultGrade = "A+";
+                } else if (avg >= 75) {
+                    resultGrade = "A";
+                } else if (avg >= 60) {
+                    resultGrade = "B";
+                } else if (avg >= 50) {
+                    resultGrade = "C";
+                } else {
+                    resultGrade = "Fail";
+                }
+
+                setGrade(resultGrade);
+            };
+
+            return (
+                <div style={{
+                    width: "320px",
+                    margin: "60px auto",
+                    padding: "25px",
+                    backgroundColor: "white",
+                    borderRadius: "12px",
+                    textAlign: "center",
+                    boxShadow: "0 4px 10px rgba(0,0,0,0.2)"
+                }}>
+
+                    <h1 style={{ color: "#2c3e50" }}>Grade Calculator</h1>
+
+                    <input
+                        type="number"
+                        placeholder="Subject 1"
+                        value={mark1}
+                        onChange={(e) => setMark1(e.target.value)}
+                        style={{ margin: "8px", padding: "10px", width: "85%" }}
+                    />
+
+                    <input
+                        type="number"
+                        placeholder="Subject 2"
+                        value={mark2}
+                        onChange={(e) => setMark2(e.target.value)}
+                        style={{ margin: "8px", padding: "10px", width: "85%" }}
+                    />
+
+                    <input
+                        type="number"
+                        placeholder="Subject 3"
+                        value={mark3}
+                        onChange={(e) => setMark3(e.target.value)}
+                        style={{ margin: "8px", padding: "10px", width: "85%" }}
+                    />
+
+                    <br />
+
+                    <button onClick={calculateGrade} style={{
+                        marginTop: "15px",
+                        padding: "10px 15px",
+                        backgroundColor: "#3498db",
+                        color: "white",
+                        border: "none",
+                        borderRadius: "6px",
+                        cursor: "pointer"
+                    }}>
+                        Calculate
+                    </button>
+
+                    {average !== "" && (
+                        <div style={{ marginTop: "20px" }}>
+                            <h3>Average: {average}</h3>
+                            <h2 style={{ color: "#27ae60" }}>Grade: {grade}</h2>
+                        </div>
+                    )}
+
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<GradeCalculator />);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>React Calculator</title>
+
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Root Element -->
+    <div id="root" style="background-color: #e6f2ff; padding:30px;"></div>
+
+    <script type="text/babel">
+
+        function Calculator() {
+
+            const [num1, setNum1] = React.useState("");
+            const [num2, setNum2] = React.useState("");
+            const [result, setResult] = React.useState("");
+
+            const add = () => {
+                setResult(Number(num1) + Number(num2));
+            };
+
+            const subtract = () => {
+                setResult(Number(num1) - Number(num2));
+            };
+
+            return (
+                <div style={{
+                    textAlign: "center",
+                    fontFamily: "Arial",
+                    backgroundColor: "white",
+                    padding: "25px",
+                    borderRadius: "10px",
+                    width: "300px",
+                    margin: "auto",
+                    boxShadow: "0 0 10px gray"
+                }}>
+                    
+                    <h1 style={{ color: "darkblue" }}>Basic Calculator</h1>
+
+                    <input
+                        type="number"
+                        placeholder="Enter first number"
+                        value={num1}
+                        onChange={(e) => setNum1(e.target.value)}
+                        style={{ padding: "10px", margin: "10px", width: "80%" }}
+                    />
+
+                    <br />
+
+                    <input
+                        type="number"
+                        placeholder="Enter second number"
+                        value={num2}
+                        onChange={(e) => setNum2(e.target.value)}
+                        style={{ padding: "10px", margin: "10px", width: "80%" }}
+                    />
+
+                    <br />
+
+                    <button onClick={add} style={{
+                        padding: "10px 15px",
+                        margin: "10px",
+                        backgroundColor: "#007bff",
+                        color: "white",
+                        border: "none",
+                        borderRadius: "5px"
+                    }}>
+                        Add
+                    </button>
+
+                    <button onClick={subtract} style={{
+                        padding: "10px 15px",
+                        margin: "10px",
+                        backgroundColor: "#28a745",
+                        color: "white",
+                        border: "none",
+                        borderRadius: "5px"
+                    }}>
+                        Subtract
+                    </button>
+
+                    <h2>Result: {result}</h2>
+                </div>
+            );
+        }
+
+        // DOM Access
+        const rootElement = document.getElementById("root");
+
+        // Create Root
+        const root = ReactDOM.createRoot(rootElement);
+
+        // Render Component
+        root.render(<Calculator />);
+
+    </script>
+
+</body>
+</html>
